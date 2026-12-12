@@ -1,10 +1,19 @@
-TALETINKER / C.P. HELWEG — LOCAL PREVIEW & DEPLOYMENT (V3.12)
+TALETINKER / C.P. HELWEG — LOCAL PREVIEW & DEPLOYMENT (V3.14)
 
 Extract the ZIP. To preview YouTube playback, open a terminal in the extracted folder,
 run py -m http.server 8000 --bind 127.0.0.1 and visit http://127.0.0.1:8000/.
 The homepage promotion links directly to the book page. The new portrait trailer is embedded on that page and starts when clicked. YouTube playback needs internet access. The Watch on YouTube link is also available.
 All page images and CSS work locally. The automatic update checker is deliberately
 inactive for file:// previews; it starts working after publishing on GitHub Pages.
+
+TINGSTED COUNTERS
+The page never waits for the counter. Each background request times out
+after three seconds. Failed counts are silently dropped without retrying.
+The supplied test token is in tingsted-metrics.js. Anyone can read it in a
+published page. Before publishing, give /counts its own private password
+and use only a public counting token for /count. Blank metricsToken to disable.
+Direct file previews skip counting. HTTP previews (including localhost) send
+real events. Run node check-metrics.cjs to test offline without adding counts.
 
 EDITION LINKS
 Print buttons activate at midnight in Copenhagen on November 14, 2026.
@@ -31,10 +40,10 @@ IMPORTANT LIMITATIONS
 - The checker runs on page visits; it does not interrupt someone actively
   reading a page or composing a contact message.
 
-NEXT WEBSITE RELEASE (e.g., 3.13)
-- Increase the version in site-version.json (e.g., "3.13").
-- Change <meta name="site-version" content="3.12"> to 3.13 in every real HTML page.
-- Change ?v=3.12 to ?v=3.13 in CSS, image and site-update.js references.
+NEXT WEBSITE RELEASE (e.g., 3.15)
+- Increase the version in site-version.json (e.g., "3.15").
+- Change <meta name="site-version" content="3.14"> to 3.15 in every real HTML page.
+- Change ?v=3.14 to ?v=3.15 in CSS, image and site-update.js references.
 - If you change site-update.js, also update its ?v= reference accordingly.
 - Keep the canonical URLs and book-page filenames unchanged for search engines.
 - Test locally, commit and push when ready.
@@ -44,7 +53,7 @@ Copy/merge these files into your local Git Homepage directory, leaving .git
 untouched, then:
   git status
   git add .
-  git commit -m "Publish C.P. Helweg identity-only site V3.12"
+  git commit -m "Publish C.P. Helweg identity-only site V3.14"
   git push
 
 Your existing short-read Amazon links and all novel links are preserved.
