@@ -14,17 +14,40 @@
     }
   }
 
-  try {
-    const saved = localStorage.getItem(storageKey);
-    if (allowed.includes(saved)) select.value = saved;
-  } catch (_) {
-    // Store selection still works when browser storage is unavailable.
+  function suggestedStore() {
+    const zone = window.Intl?.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (['Europe/London', 'GB', 'GB-Eire'].includes(zone)) return 'www.amazon.co.uk';
+    const usCities = [
+      'New_York', 'Chicago', 'Denver', 'Los_Angeles', 'Phoenix', 'Anchorage',
+      'Detroit', 'Boise', 'Juneau', 'Sitka', 'Nome', 'Adak', 'Yakutat',
+      'Metlakatla', 'Indiana', 'Kentucky', 'North_Dakota', 'Indianapolis', 'Louisville'
+    ];
+    const [region, city] = zone.split('/');
+    if (region === 'US' || zone === 'Pacific/Honolulu' ||
+        (region === 'America' && usCities.includes(city))) {
+      return 'www.amazon.com';
+    }
+    return /-GB(?:-|$)/i.test(navigator.language) ? 'www.amazon.co.uk' : 'www.amazon.com';
   }
-  applyStore();
+
+  function restoreStore() {
+    let saved;
+    try {
+      saved = localStorage.getItem(storageKey);
+    } catch (_) {
+      // Private browsers can block storage.
+    }
+    const host = allowed.includes(saved) ? saved : suggestedStore();
+    if (allowed.includes(host)) select.value = host;
+    applyStore();
+  }
+  restoreStore();
   select.closest('.amazon-store').hidden = false;
   select.addEventListener('change', () => {
     applyStore();
     try { localStorage.setItem(storageKey, select.value); } catch (_) {}
   });
-  window.addEventListener('pageshow', applyStore);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreStore();
+  });
 })();

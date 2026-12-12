@@ -839,3 +839,135 @@ img {
 .amazon-store p { font-size: .85rem; margin: .6rem 0; }
 
 .sidecar-cover { aspect-ratio: auto; height: auto; }
+
+.phone-hook, .phone-more { display: none; }
+
+/* Keep the title, cover and purchase options together on small screens. */
+@media (max-width: 900px) {
+  .tingsted-page {
+    display: flex;
+    flex-direction: column;
+  }
+  .tingsted-page .site-header,
+  .tingsted-page .book-detail-copy,
+  .tingsted-page .amazon-store:not([hidden]) { display: contents; }
+
+  .tingsted-page .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: min(86%, 25rem);
+    margin: 0 auto;
+    padding: clamp(14px, 2.5svh, 26px) 0;
+  }
+  .tingsted-page .wordmark::before,
+  .tingsted-page .wordmark::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--line);
+  }
+  .tingsted-page .top-nav {
+    order: 1;
+    padding: 1rem;
+    font-size: .875rem;
+  }
+  .tingsted-page .site-footer { order: 2; width: 100%; }
+  .tingsted-page .book-page {
+    width: min(100%, 38rem);
+    padding: 0 5vw 2rem;
+  }
+  .tingsted-page .back-link,
+  .tingsted-page .book-kicker,
+  .tingsted-page .book-subtitle,
+  .tingsted-page .release-status,
+  .tingsted-page .edition-row > div { display: none; }
+  .tingsted-page .book-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .tingsted-page .book-detail-copy h1 {
+    order: -3;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(2rem, 10.2vw, 3.2rem);
+    line-height: 1.05;
+    text-transform: none;
+  }
+  .tingsted-page .phone-hook {
+    display: block;
+    order: -2;
+    margin: .55rem 0 clamp(14px, 2.6svh, 26px);
+    text-align: center;
+    font: italic clamp(1.05rem, 4.9vw, 1.35rem)/1.32 Georgia, serif;
+    color: var(--storm-dark);
+  }
+  .tingsted-page .book-detail-cover-wrap {
+    order: -1;
+    width: min(52vw, 12rem);
+    width: min(54vw, 23svh, 14rem);
+    margin-bottom: clamp(12px, 2.4svh, 24px);
+  }
+  .tingsted-page .book-detail-cover {
+    box-shadow: 0 12px 22px -6px #241c1740, 0 2px 4px #241c172b;
+  }
+  .tingsted-page .amazon-store label,
+  .tingsted-page .edition-options h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tingsted-page .amazon-store select {
+    min-height: 44px;
+    padding: .5rem 1.8rem .5rem .6rem;
+    font: 1rem Arial, sans-serif;
+    color: var(--storm-dark);
+    text-align: center;
+    border: 0;
+    appearance: none;
+    background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 15px center / 6px 6px no-repeat,
+                linear-gradient(135deg, currentColor 50%, transparent 50%) right 9px center / 6px 6px no-repeat;
+  }
+  .tingsted-page .edition-options {
+    width: min(100%, 23rem);
+    margin: .35rem 0 0;
+    border: 0;
+    display: grid;
+    gap: .6rem;
+  }
+  .tingsted-page .edition-row { padding: 0; border: 0; }
+  .tingsted-page .edition-row .button {
+    width: 100%;
+    min-height: 48px;
+    padding: 1rem .5rem;
+    font-size: .875rem;
+  }
+  .tingsted-page .edition-row + .edition-row .button:not(:hover, :focus-visible, .button-upcoming) {
+    background: transparent;
+    color: var(--ink);
+  }
+  .tingsted-page .phone-more {
+    display: block;
+    padding: 1rem .5rem;
+    font-size: 1.1rem;
+  }
+  .tingsted-page .amazon-store p {
+    order: 1;
+    max-width: 23rem;
+    text-align: center;
+    color: var(--muted);
+    font: .875rem/1.45 Arial, sans-serif;
+    margin: 0 0 1.5rem;
+  }
+  .tingsted-page #synopsis {
+    order: 2;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 1rem;
+    font-size: 1.15rem;
+  }
+  .tingsted-page .book-detail-copy > .format-note,
+  .tingsted-page .book-detail-copy > .book-actions { order: 3; }
+}
