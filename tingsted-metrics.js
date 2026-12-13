@@ -5,7 +5,8 @@
 
   // Keep the arrival campaign even if an in-page link changes the hash later.
   const campaign = window.location.hash.substring(1).trim();
-  const adid = campaign || 'NoHashTag';
+  const source = campaign || 'NoHashTag';
+  const cover = document.querySelector('.tingsted-cover[data-cover]');
   if (campaign) {
     for (const link of document.querySelectorAll('a[href="the-tingsted-cipher.html"]')) {
       link.hash = '#' + campaign;
@@ -16,6 +17,8 @@
   async function countMetric(metric) {
     let timer;
     try {
+      // Snapshot the current cover at the event, even if the request finishes later.
+      const adid = cover ? source + '_' + cover.dataset.cover : source;
       const request = new AbortController();
       timer = setTimeout(() => request.abort(), 3000);
       await fetch('https://cphelweg.pythonanywhere.com/count', {
