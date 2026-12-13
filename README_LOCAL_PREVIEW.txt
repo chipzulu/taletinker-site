@@ -1,4 +1,4 @@
-TALETINKER / C.P. HELWEG — LOCAL PREVIEW & DEPLOYMENT (V3.14)
+TALETINKER / C.P. HELWEG — LOCAL PREVIEW & DEPLOYMENT (V3.15)
 
 Extract the ZIP. To preview YouTube playback, open a terminal in the extracted folder,
 run py -m http.server 8000 --bind 127.0.0.1 and visit http://127.0.0.1:8000/.
@@ -6,7 +6,12 @@ The homepage promotion links directly to the book page. The new portrait trailer
 All page images and CSS work locally. The automatic update checker is deliberately
 inactive for file:// previews; it starts working after publishing on GitHub Pages.
 
-TINGSTED COUNTERS
+TINGSTED COUNTERS (API v0.1.3)
+The homepage and novel page each send one landing per page load. Append
+#HashTagInterrest to either URL to record that campaign on the landing and
+all Tingsted edition clicks. A missing or empty fragment sends NoHashTag.
+The initial fragment stays fixed for the page visit. Direct homepage links
+to the novel carry it forward. No campaign value is saved in browser storage.
 The page never waits for the counter. Each background request times out
 after three seconds. Failed counts are silently dropped without retrying.
 The supplied test token is in tingsted-metrics.js. Anyone can read it in a
@@ -40,10 +45,10 @@ IMPORTANT LIMITATIONS
 - The checker runs on page visits; it does not interrupt someone actively
   reading a page or composing a contact message.
 
-NEXT WEBSITE RELEASE (e.g., 3.15)
-- Increase the version in site-version.json (e.g., "3.15").
-- Change <meta name="site-version" content="3.14"> to 3.15 in every real HTML page.
-- Change ?v=3.14 to ?v=3.15 in CSS, image and site-update.js references.
+NEXT WEBSITE RELEASE (e.g., 3.16)
+- Increase the version in site-version.json (e.g., "3.16").
+- Change <meta name="site-version" content="3.15"> to 3.16 in every real HTML page.
+- Change ?v=3.15 to ?v=3.16 in CSS, image and site-update.js references.
 - If you change site-update.js, also update its ?v= reference accordingly.
 - Keep the canonical URLs and book-page filenames unchanged for search engines.
 - Test locally, commit and push when ready.
@@ -53,7 +58,7 @@ Copy/merge these files into your local Git Homepage directory, leaving .git
 untouched, then:
   git status
   git add .
-  git commit -m "Publish C.P. Helweg identity-only site V3.14"
+  git commit -m "Publish C.P. Helweg identity-only site V3.15"
   git push
 
 Your existing short-read Amazon links and all novel links are preserved.

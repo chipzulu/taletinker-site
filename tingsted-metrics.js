@@ -3,6 +3,15 @@
   const metricsToken = 'test';
   if (!metricsToken || location.protocol === 'file:' || !window.fetch) return;
 
+  // Keep the arrival campaign even if an in-page link changes the hash later.
+  const campaign = window.location.hash.substring(1).trim();
+  const adid = campaign || 'NoHashTag';
+  if (campaign) {
+    for (const link of document.querySelectorAll('a[href="the-tingsted-cipher.html"]')) {
+      link.hash = '#' + campaign;
+    }
+  }
+
   // Only this background task waits. Page rendering and links never wait for it.
   async function countMetric(metric) {
     let timer;
@@ -16,7 +25,7 @@
         referrerPolicy: 'no-referrer',
         keepalive: true,
         signal: request.signal,
-        body: new URLSearchParams({ fgi: metricsToken, metric: metric })
+        body: new URLSearchParams({ fgi: metricsToken, metric, adid })
       });
     } catch {
       // A missed count needs no message or retry.
@@ -32,7 +41,7 @@
     countMetric('landing');
   }
 
-  for (const link of document.querySelectorAll('.edition-options a[data-edition]')) {
+  for (const link of document.querySelectorAll('a[data-edition]')) {
     const metric = link.dataset.edition.toLowerCase();
     if (!['kindle', 'paperback', 'hardcover'].includes(metric)) continue;
 

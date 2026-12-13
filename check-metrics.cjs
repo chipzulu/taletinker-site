@@ -6,14 +6,21 @@ const vm = require('node:vm');
 const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
 const script = read('tingsted-metrics.js');
 const page = 'the-tingsted-cipher.html';
+const home = 'index.html';
+const version = JSON.parse(read('site-version.json')).version;
 for (const name of fs.readdirSync(__dirname).filter(n => n.endsWith('.html'))) {
-  assert.equal((read(name).match(/src="tingsted-metrics\.js/g) || []).length,
-    name === page ? 1 : 0, name);
+  const includes = read(name).match(/<script[^>]+src="tingsted-metrics\.js[^"]*">/g) || [];
+  assert.deepEqual(includes, [home, page].includes(name)
+    ? [`<script defer src="tingsted-metrics.js?v=${version}">`] : [], name);
 }
-const editions = [...read(page).matchAll(/data-edition="([^"]+)"/g)].map(m => m[1]);
-assert.deepEqual(editions.map(s => s.toLowerCase()).sort(), ['hardcover','kindle','paperback']);
 
-async function simulate(protocol, scenario, prerendering = false) {
+async function simulate(protocol, scenario, prerendering = false, name = page, hash = '', expected = 'NoHashTag') {
+  const html = read(name);
+  const editions = [...html.matchAll(/<a [^>]*data-edition="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual([...new Set(editions)].sort(), ['Hardcover','Kindle','Paperback']);
+  const bookLinks = [...html.matchAll(/<a [^>]*href="the-tingsted-cipher\.html"/g)]
+    .map(() => new URL(page, 'https://www.taletinker.com/'));
+  assert.equal(bookLinks.length, name === home ? 3 : 0);
   const events = [];
   const requests = [];
   const aborted = [];
@@ -30,7 +37,8 @@ async function simulate(protocol, scenario, prerendering = false) {
       this.activate = callback;
     },
     querySelectorAll(selector) {
-      assert.equal(selector, '.edition-options a[data-edition]');
+      if (selector === 'a[href="the-tingsted-cipher.html"]') return bookLinks;
+      assert.equal(selector, 'a[data-edition]');
       return links;
     }
   };
@@ -49,9 +57,14 @@ async function simulate(protocol, scenario, prerendering = false) {
     }
     return Promise.resolve({type:'opaque'});
   }
-  vm.runInNewContext(script, {document, location:{protocol}, window:{fetch}, fetch,
+  const location = {protocol, hash};
+  vm.runInNewContext(script, {document, location, window:{fetch, location}, fetch,
     URLSearchParams, AbortController, setTimeout, clearTimeout});
   if (protocol === 'file:') return events;
+  location.hash = name === home ? '#about' : '#synopsis';
+  for (const link of bookLinks) {
+    assert.equal(link.hash, hash.substring(1).trim() ? '#' + expected : '');
+  }
   if (prerendering) {
     assert.equal(events.length, 0);
     document.activate();
@@ -78,18 +91,29 @@ async function simulate(protocol, scenario, prerendering = false) {
     assert.ok(signal instanceof AbortSignal);
     assert.deepEqual(settings, {method:'POST', mode:'no-cors', credentials:'omit',
       referrerPolicy:'no-referrer', keepalive:true});
-    assert.ok(body instanceof URLSearchParams && body.get('fgi'));
-    assert.deepEqual([...body.keys()], ['fgi', 'metric']);
+    assert.ok(body instanceof URLSearchParams);
+    assert.equal(body.get('fgi'), 'test');
+    assert.deepEqual([...body.keys()], ['fgi', 'metric', 'adid']);
+    assert.equal(body.get('adid'), expected);
   }
   if (scenario === 'stalled') {
     await new Promise(resolve => setTimeout(resolve, 3200));
-    assert.equal(requests.length, 4);
+    assert.equal(requests.length, 1 + editions.length);
     assert.deepEqual(aborted, events);
   }
   return events;
 }
 async function run() {
   assert.deepEqual(await simulate('file:'), []);
+  for (const name of [home, page]) {
+    for (const [hash, expected] of [['', 'NoHashTag'], ['#', 'NoHashTag'], ['#  ', 'NoHashTag'],
+        ['#Facebook01', 'Facebook01'], ['#Instagram02', 'Instagram02'], ['#GoogleAds01', 'GoogleAds01'],
+        ['#HashTagInterrest', 'HashTagInterrest'], ['#A&B=1+2', 'A&B=1+2']]) {
+      await simulate('https:', 'success', false, name, hash, expected);
+      await simulate('https:', 'success', true, name, hash, expected);
+    }
+    console.log('Passed:', name, '- original adid on every event, fallback and link checks');
+  }
   const events = await simulate('https:', 'success');
   assert.deepEqual(await simulate('https:', 'success', true), events);
   for (const scenario of ['throws', 'offline', 'stalled']) {
