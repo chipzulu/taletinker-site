@@ -2,8 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script id="campaign-redirect">
+    // Inline on both entry pages so this runs before styles, images or external scripts.
+    (() => {
+      if (location.hash !== '#HashTagInterrest') return;
+      window.tingstedRedirect = true;
+      const root = document.documentElement;
+      const restorePage = () => { root.style.display = ''; };
+      root.style.display = 'none';
+
+      function redirect() {
+        let host = 'www.amazon.com';
+        try {
+          const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (['Europe/London', 'Europe/Belfast', 'GB', 'GB-Eire'].includes(zone)) {
+            host = 'www.amazon.co.uk';
+          }
+        } catch { /* Missing time zone. Use the US store. */ }
+        const asin = Math.random() < 0.5 ? '8797617652' : 'B0HQ6XC98V';
+        const destination = 'https://' + host + '/dp/' + asin;
+
+        // A blocked or cancelled navigation must not leave the reader a blank screen.
+        setTimeout(restorePage, 8000);
+        try {
+          const metricsToken = 'test';
+          if (metricsToken && location.protocol !== 'file:' && window.fetch) {
+            fetch('https://cphelweg.pythonanywhere.com/count', {
+              method: 'POST',
+              mode: 'no-cors',
+              credentials: 'omit',
+              referrerPolicy: 'no-referrer',
+              keepalive: true,
+              body: new URLSearchParams({
+                fgi: metricsToken, metric: 'landing', adid: 'HashTagInterrest_Redirect'
+              })
+            }).catch(() => {});
+          }
+        } catch { /* Counting is optional. Always continue to Amazon. */ }
+        try {
+          location.replace(destination);
+        } catch {
+          restorePage();
+        }
+      }
+
+      if (document.prerendering) {
+        document.addEventListener('prerenderingchange', redirect, { once: true });
+      } else {
+        redirect();
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="site-version" content="3.16">
+  <meta name="site-version" content="3.17">
   <meta name="description" content="Discover The Tingsted Cipher. Print editions release November 14, 2026. Kindle releases November 20, 2026. Discover the published short reads.">
   <link rel="canonical" href="https://www.taletinker.com/">
   <meta property="og:title" content="C.P. Helweg — The Tingsted Cipher & Short Reads">
@@ -17,8 +68,8 @@
   <meta name="twitter:description" content="Discover The Tingsted Cipher. Print editions release November 14, 2026. Kindle releases November 20, 2026.">
   <meta name="twitter:image" content="https://www.taletinker.com/assets/Cover.jpg">
   <title>C.P. Helweg — Author</title>
-  <link rel="stylesheet" href="styles.css?v=3.16">
-  <script defer src="site-update.js?v=3.16"></script>
+  <link rel="stylesheet" href="styles.css?v=3.17">
+  <script defer src="site-update.js?v=3.17"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,9 +83,9 @@
     }
   }
   </script>
-  <script defer src="edition-links.js?v=3.16"></script>
-  <script defer src="amazon-store.js?v=3.16"></script>
-  <script defer src="tingsted-metrics.js?v=3.16"></script>
+  <script defer src="edition-links.js?v=3.17"></script>
+  <script defer src="amazon-store.js?v=3.17"></script>
+  <script defer src="tingsted-metrics.js?v=3.17"></script>
 </head>
 <body>
   <header class="site-header">
@@ -50,7 +101,7 @@
   <main>
     <section class="novel-feature section-pad" aria-labelledby="novel-title">
       <a class="novel-cover-link" href="the-tingsted-cipher.html" aria-label="Discover The Tingsted Cipher">
-        <img class="novel-cover" src="assets/tingsted-new-release.png?v=3.16" width="941" height="1672" alt="The Tingsted Cipher by C.P. Helweg — New Release. The Cipher Unlocked." fetchpriority="high">
+        <img class="novel-cover" src="assets/tingsted-new-release.png?v=3.17" width="941" height="1672" alt="The Tingsted Cipher by C.P. Helweg — New Release. The Cipher Unlocked." fetchpriority="high">
       </a>
       <div class="novel-copy">
         <p class="eyebrow">The Tingsted Cipher · A novel by C.P. Helweg</p>
@@ -78,7 +129,7 @@
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-photo-wrap">
-        <img class="hero-photo" src="assets/Gemini_Portrait1.png?v=3.16" alt="Black and white portrait of author C.P. Helweg">
+        <img class="hero-photo" src="assets/Gemini_Portrait1.png?v=3.17" alt="Black and white portrait of author C.P. Helweg">
       </div>
       <div class="hero-copy">
         <p class="eyebrow">Author · Storyteller</p>
@@ -101,7 +152,7 @@
       <div class="book-features">
         <article class="book-feature">
           <a class="book-cover-link" href="to-ride-a-tempest.html" aria-label="Read about To Ride a Tempest">
-            <img class="book-cover" src="assets/to_ride_a_tempest_cover_kdp.jpg?v=3.16" alt="Cover of To Ride a Tempest by C.P. Helweg">
+            <img class="book-cover" src="assets/to_ride_a_tempest_cover_kdp.jpg?v=3.17" alt="Cover of To Ride a Tempest by C.P. Helweg">
           </a>
           <div class="book-copy">
             <p class="book-kicker">KDP Short Read · True Story</p>
@@ -116,7 +167,7 @@
 
         <article class="book-feature">
           <a class="book-cover-link" href="hikers-refuge-a-stone-in-the-shoe.html" aria-label="Read about Hikers' Refuge: A Stone in the Shoe">
-            <img class="book-cover" src="assets/Hikers_Refuge_A_Stone_in_the_Shoe_Cover.jpg?v=3.16" alt="Cover of Hikers' Refuge: A Stone in the Shoe by C.P. Helweg">
+            <img class="book-cover" src="assets/Hikers_Refuge_A_Stone_in_the_Shoe_Cover.jpg?v=3.17" alt="Cover of Hikers' Refuge: A Stone in the Shoe by C.P. Helweg">
           </a>
           <div class="book-copy">
             <p class="book-kicker">KDP Short Read · Short Fiction</p>
@@ -148,7 +199,7 @@
         <h2 id="writers-title">For writers</h2>
       </div>
       <article class="book-feature">
-        <img class="book-cover sidecar-cover" src="assets/story-sidecar.png?v=3.16"
+        <img class="book-cover sidecar-cover" src="assets/story-sidecar.png?v=3.17"
           width="1024" height="1536" loading="lazy" alt="Story Sidecar by C.P. Helweg — illustrated cover with an open book and fountain pen">
         <div class="book-copy">
           <h3>Story Sidecar</h3>
@@ -204,7 +255,7 @@
 
   <footer class="site-footer">
     <div class="publisher-mark">
-      <img src="assets/TaletinkerLogo.png?v=3.16" alt="Taletinker Publishing House logo">
+      <img src="assets/TaletinkerLogo.png?v=3.17" alt="Taletinker Publishing House logo">
       <div>
         <strong>TALETINKER</strong>
         <span>Publishing House</span>

@@ -1,4 +1,5 @@
 (() => {
+  if (window.tingstedRedirect) return; // The inline campaign script owns this landing.
   // This value is public in the browser. Use a token limited to counting.
   const metricsToken = 'test';
   if (!metricsToken || location.protocol === 'file:' || !window.fetch) return;

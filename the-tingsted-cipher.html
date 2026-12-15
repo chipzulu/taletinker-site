@@ -2,8 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script id="campaign-redirect">
+    // Inline on both entry pages so this runs before styles, images or external scripts.
+    (() => {
+      if (location.hash !== '#HashTagInterrest') return;
+      window.tingstedRedirect = true;
+      const root = document.documentElement;
+      const restorePage = () => { root.style.display = ''; };
+      root.style.display = 'none';
+
+      function redirect() {
+        let host = 'www.amazon.com';
+        try {
+          const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (['Europe/London', 'Europe/Belfast', 'GB', 'GB-Eire'].includes(zone)) {
+            host = 'www.amazon.co.uk';
+          }
+        } catch { /* Missing time zone. Use the US store. */ }
+        const asin = Math.random() < 0.5 ? '8797617652' : 'B0HQ6XC98V';
+        const destination = 'https://' + host + '/dp/' + asin;
+
+        // A blocked or cancelled navigation must not leave the reader a blank screen.
+        setTimeout(restorePage, 8000);
+        try {
+          const metricsToken = 'test';
+          if (metricsToken && location.protocol !== 'file:' && window.fetch) {
+            fetch('https://cphelweg.pythonanywhere.com/count', {
+              method: 'POST',
+              mode: 'no-cors',
+              credentials: 'omit',
+              referrerPolicy: 'no-referrer',
+              keepalive: true,
+              body: new URLSearchParams({
+                fgi: metricsToken, metric: 'landing', adid: 'HashTagInterrest_Redirect'
+              })
+            }).catch(() => {});
+          }
+        } catch { /* Counting is optional. Always continue to Amazon. */ }
+        try {
+          location.replace(destination);
+        } catch {
+          restorePage();
+        }
+      }
+
+      if (document.prerendering) {
+        document.addEventListener('prerenderingchange', redirect, { once: true });
+      } else {
+        redirect();
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="site-version" content="3.16">
+  <meta name="site-version" content="3.17">
   <meta name="description" content="Discover The Tingsted Cipher. Print editions release November 14, 2026. Kindle releases November 20, 2026.">
   <link rel="canonical" href="https://www.taletinker.com/the-tingsted-cipher.html">
   <meta property="og:title" content="The Tingsted Cipher — C.P. Helweg">
@@ -17,8 +68,8 @@
   <meta name="twitter:description" content="Discover The Tingsted Cipher. Print editions release November 14, 2026. Kindle releases November 20, 2026.">
   <meta name="twitter:image" content="https://www.taletinker.com/assets/Cover.jpg">
   <title>The Tingsted Cipher — C.P. Helweg</title>
-  <link rel="stylesheet" href="styles.css?v=3.16">
-  <script defer src="site-update.js?v=3.16"></script>
+  <link rel="stylesheet" href="styles.css?v=3.17">
+  <script defer src="site-update.js?v=3.17"></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Book",
@@ -47,9 +98,9 @@
     "name": "Taletinker"
   }
 }</script>
-  <script defer src="edition-links.js?v=3.16"></script>
-  <script defer src="amazon-store.js?v=3.16"></script>
-  <script defer src="tingsted-metrics.js?v=3.16"></script>
+  <script defer src="edition-links.js?v=3.17"></script>
+  <script defer src="amazon-store.js?v=3.17"></script>
+  <script defer src="tingsted-metrics.js?v=3.17"></script>
 </head>
 <body class="book-page-body tingsted-page">
   <header class="site-header">
@@ -65,11 +116,12 @@
     <section class="book-detail" aria-labelledby="book-title">
       <div class="book-detail-cover-wrap">
         <div class="book-detail-cover tingsted-cover" data-cover="A-published">
-          <img class="published-cover" src="assets/Cover.jpg?v=3.16" width="1335" height="2048" fetchpriority="low" alt="Cover of The Tingsted Cipher by C.P. Helweg">
+          <img class="published-cover" src="assets/Cover.jpg?v=3.17" width="1335" height="2048" fetchpriority="low" alt="Cover of The Tingsted Cipher by C.P. Helweg">
           <script id="cover-rotation">
             // Choose before the first paint. The published image reserves the layout
             // and is also the fallback when scripting or an alternative is unavailable.
             (() => {
+              if (window.tingstedRedirect) return;
               const frame = document.currentScript.parentElement;
               const published = frame.querySelector('img');
               const choices = ['B-vellum', 'C-manuscript', 'D-alien-city', 'E-gold'];
@@ -112,7 +164,7 @@
               frame.dataset.cover = choice;
               frame.prepend(opening);
               published.style.opacity = '0';
-              opening.src = 'assets/' + choice + '.jpg?v=3.16';
+              opening.src = 'assets/' + choice + '.jpg?v=3.17';
             })();
           </script>
         </div>
@@ -178,7 +230,7 @@
   </main>
   <footer class="site-footer">
     <div class="publisher-mark">
-      <img src="assets/TaletinkerLogo.png?v=3.16" alt="Taletinker Publishing House logo">
+      <img src="assets/TaletinkerLogo.png?v=3.17" alt="Taletinker Publishing House logo">
       <div>
         <strong>TALETINKER</strong>
         <span>Publishing House</span>

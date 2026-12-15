@@ -33,7 +33,7 @@
   function restoreStore() {
     let saved;
     try {
-      saved = localStorage.getItem(storageKey);
+      if (!window.tingstedRedirect) saved = localStorage.getItem(storageKey);
     } catch (_) {
       // Private browsers can block storage.
     }

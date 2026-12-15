@@ -1,4 +1,4 @@
-TALETINKER / C.P. HELWEG — LOCAL PREVIEW & DEPLOYMENT (V3.16)
+TALETINKER / C.P. HELWEG — LOCAL PREVIEW & DEPLOYMENT (V3.17)
 
 Extract the ZIP. To preview YouTube playback, open a terminal in the extracted folder,
 run py -m http.server 8000 --bind 127.0.0.1 and visit http://127.0.0.1:8000/.
@@ -6,7 +6,21 @@ The homepage promotion links directly to the book page. The new portrait trailer
 All page images and CSS work locally. The automatic update checker is deliberately
 inactive for file:// previews; it starts working after publishing on GitHub Pages.
 
-TINGSTED COVER TEST
+TIKTOK CAMPAIGN
+The exact #HashTagInterrest fragment on the homepage or the Tingsted book
+page opens Amazon directly. Keep the existing campaign URL
+https://www.taletinker.com/the-tingsted-cipher.html#HashTagInterrest
+Each load picks paperback or Kindle with equal probability. A UK device
+time zone selects Amazon.co.uk. Other or unknown zones select Amazon.com.
+The early inline script queues one landing with adid HashTagInterrest_Redirect.
+This measures attempted redirects. It cannot confirm arrivals, editions or sales.
+No edition click or cover is recorded. If JavaScript is unavailable or the
+fragment is stripped, the ordinary page remains available. A browser that
+blocks navigation can reveal the ordinary page after eight seconds.
+The inline scripts must stay identical. Run node check-redirect.cjs offline
+to check all routes without opening Amazon or incrementing a live counter.
+
+TINGSTED COVER TEST (OTHER VISITS)
 Open the-tingsted-cipher.html locally and reload to try another random draw.
 B-vellum, C-manuscript, D-alien-city and E-gold each have a 25% chance.
 After eight seconds the selected cover fades to A-published over 1.5 seconds.
@@ -19,13 +33,14 @@ back to the opening cover. No rotation history or visitor ID is stored.
 
 TINGSTED COUNTERS
 The homepage and novel page each send one landing per page load. Append
-#HashTagInterrest to either URL to record that campaign on the landing and
+#TikTokOrganic to either URL to record that campaign on the landing and
 all Tingsted edition clicks. A missing or empty fragment sends NoHashTag.
 The initial fragment stays fixed for the page visit. Direct homepage links
 to the novel carry it forward. No campaign value is saved in browser storage.
-The page never waits for the counter. Each background request times out
-after three seconds. Failed counts are silently dropped without retrying.
-The supplied test token is in tingsted-metrics.js. Anyone can read it in a
+The page never waits for the counter. Normal page requests time out after
+three seconds. Failed counts are silently dropped without retrying.
+The public test token is in tingsted-metrics.js and the two inline
+campaign-redirect scripts. Keep all three in sync. Anyone can read it in a
 published page. Before publishing, give /counts its own private password
 and use only a public counting token for /count. Blank metricsToken to disable.
 Direct file previews skip counting. HTTP previews (including localhost) send
@@ -56,10 +71,10 @@ IMPORTANT LIMITATIONS
 - The checker runs on page visits; it does not interrupt someone actively
   reading a page or composing a contact message.
 
-NEXT WEBSITE RELEASE (e.g., 3.17)
-- Increase the version in site-version.json (e.g., "3.17").
-- Change <meta name="site-version" content="3.16"> to 3.17 in every real HTML page.
-- Change ?v=3.16 to ?v=3.17 in CSS, image and site-update.js references.
+NEXT WEBSITE RELEASE (e.g., 3.18)
+- Increase the version in site-version.json (e.g., "3.18").
+- Change <meta name="site-version" content="3.17"> to 3.18 in every real HTML page.
+- Change ?v=3.17 to ?v=3.18 in CSS, image and site-update.js references.
 - If you change site-update.js, also update its ?v= reference accordingly.
 - Keep the canonical URLs and book-page filenames unchanged for search engines.
 - Test locally, commit and push when ready.
@@ -69,7 +84,7 @@ Copy/merge these files into your local Git Homepage directory, leaving .git
 untouched, then:
   git status
   git add .
-  git commit -m "Publish C.P. Helweg identity-only site V3.16"
+  git commit -m "Publish C.P. Helweg identity-only site V3.17"
   git push
 
 Your existing short-read Amazon links and all novel links are preserved.

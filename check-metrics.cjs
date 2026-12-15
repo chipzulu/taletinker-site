@@ -166,7 +166,7 @@ async function run() {
       assert.equal(cover.opening.src, 'assets/' + name + '.jpg?v=' + version);
       assert.ok(fs.statSync(path.join(__dirname, 'assets', name + '.jpg')).size > 0);
     }
-    await simulate('https:', 'fade', false, page, '#HashTagInterrest', 'HashTagInterrest', i);
+    await simulate('https:', 'fade', false, page, '#TikTokOrganic', 'TikTokOrganic', i);
     await simulate('https:', 'fade', false, page, '', 'NoHashTag', i);
   }
   const failed = makeCover(0);
@@ -185,7 +185,7 @@ async function run() {
   for (const name of [home, page]) {
     for (const [hash, expected] of [['', 'NoHashTag'], ['#', 'NoHashTag'], ['#  ', 'NoHashTag'],
         ['#Facebook01', 'Facebook01'], ['#Instagram02', 'Instagram02'], ['#GoogleAds01', 'GoogleAds01'],
-        ['#HashTagInterrest', 'HashTagInterrest'], ['#A&B=1+2', 'A&B=1+2']]) {
+        ['#TikTokOrganic', 'TikTokOrganic'], ['#A&B=1+2', 'A&B=1+2']]) {
       await simulate('https:', 'success', false, name, hash, expected);
       await simulate('https:', 'success', true, name, hash, expected);
     }
