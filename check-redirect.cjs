@@ -19,6 +19,22 @@ const scripts = pages.map(name => {
   return match[1];
 });
 assert.equal(scripts[0], scripts[1]);
+const tags = {
+  'com/8797617652': 'F357833BCA8FBFFC898B1025EF7A29AC',
+  'com/B0HQ6XC98V': '547CD8FDDE1C4C8D99242FD4F1C45A21',
+  'co.uk/8797617652': 'B17CC5278B34F22916B52C0A0711AE6A',
+  'co.uk/B0HQ6XC98V': 'A9C1EF1E7BD52AA9C1B138ED0800394C'
+};
+assert.equal(new Set(Object.values(tags)).size, 4);
+function expectedLink(host, asin = '8797617652') {
+  const tag = tags[host + '/' + asin];
+  assert.ok(tag);
+  return `https://www.amazon.${host}/dp/${asin}?maas=maas_adg_${tag}_afap_abs&ref_=aa_maas&tag=maas`;
+}
+for (const name of fs.readdirSync(__dirname).filter(n => n.endsWith('.html'))) {
+  const ordinaryPage = read(name).replace(scripts[0], '');
+  assert.ok(!ordinaryPage.includes('maas_adg_'), 'Campaign tag outside the redirect in ' + name);
+}
 const rotation = read(pages[1]).match(/<script id="cover-rotation">([\s\S]*?)<\/script>/)[1];
 
 function visit({hash = campaign, zone = 'Europe/London', roll = 0, protocol = 'https:',
@@ -99,13 +115,13 @@ for (const [zone, host] of [['Europe/London', 'co.uk'], ['Europe/Belfast', 'co.u
     ['Europe/Dublin', 'com'], ['Europe/Copenhagen', 'com'], ['Asia/Tokyo', 'com'], ['', 'com']]) {
   for (const [roll, asin] of [[0, '8797617652'], [0.499999, '8797617652'],
                               [0.5, 'B0HQ6XC98V'], [0.999999, 'B0HQ6XC98V']]) {
-    assert.equal(visit({zone, roll}), 'https://www.amazon.' + host + '/dp/' + asin);
+    assert.equal(visit({zone, roll}), expectedLink(host, asin));
   }
 }
 for (const fail of ['missing', 'throws', 'offline', 'navigation']) {
-  assert.equal(visit({fail}), 'https://www.amazon.co.uk/dp/8797617652');
+  assert.equal(visit({fail}), expectedLink('co.uk'));
 }
-assert.equal(visit({fail: 'zone'}), 'https://www.amazon.com/dp/8797617652');
-assert.equal(visit({protocol: 'file:'}), 'https://www.amazon.co.uk/dp/8797617652');
-assert.equal(visit({prerendering: true}), 'https://www.amazon.co.uk/dp/8797617652');
-console.log('Passed: exact campaign on both pages, one keepalive POST, all four destinations, failures and fallback.');
+assert.equal(visit({fail: 'zone'}), expectedLink('com'));
+assert.equal(visit({protocol: 'file:'}), expectedLink('co.uk'));
+assert.equal(visit({prerendering: true}), expectedLink('co.uk'));
+console.log('Passed: exact Amazon Attribution URLs for four routes, one POST, failures, fallback and untagged ordinary links.');

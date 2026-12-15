@@ -1,4 +1,4 @@
-/* Taletinker static-site cache refresh (v3.17).
+/* Taletinker static-site cache refresh (v3.18).
  * Checks only on page visit (and when a page is restored from back/forward cache).
  * Requires a matching <meta name="site-version"> in the HTML and site-version.json.
  */
@@ -15,7 +15,7 @@
   if (!versionElement) return;
   const currentVersion = versionElement.content.trim();
 
-  // Monotonic dotted numeric versions: 3.3, 3.17, 3.18, 4.0, etc.
+  // Monotonic dotted numeric versions: 3.3, 3.18, 3.19, 4.0, etc.
   // An older manifest must never roll a visitor back to an earlier page.
   function compareVersions(a, b) {
     const pattern = /^\d+(?:\.\d+)*$/;

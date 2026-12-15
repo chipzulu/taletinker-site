@@ -1,4 +1,4 @@
-TALETINKER / C.P. HELWEG — LOCAL PREVIEW & DEPLOYMENT (V3.17)
+TALETINKER / C.P. HELWEG — LOCAL PREVIEW & DEPLOYMENT (V3.18)
 
 Extract the ZIP. To preview YouTube playback, open a terminal in the extracted folder,
 run py -m http.server 8000 --bind 127.0.0.1 and visit http://127.0.0.1:8000/.
@@ -12,6 +12,10 @@ page opens Amazon directly. Keep the existing campaign URL
 https://www.taletinker.com/the-tingsted-cipher.html#HashTagInterrest
 Each load picks paperback or Kindle with equal probability. A UK device
 time zone selects Amazon.co.uk. Other or unknown zones select Amazon.com.
+Only this redirect uses Amazon Attribution. Each market and edition has a
+distinct tagged destination. Ordinary Amazon buttons keep their original URLs.
+Opening the campaign link even from a local file can register an Amazon click.
+Use the offline tests below to avoid sending test traffic.
 The early inline script queues one landing with adid HashTagInterrest_Redirect.
 This measures attempted redirects. It cannot confirm arrivals, editions or sales.
 No edition click or cover is recorded. If JavaScript is unavailable or the
@@ -71,10 +75,10 @@ IMPORTANT LIMITATIONS
 - The checker runs on page visits; it does not interrupt someone actively
   reading a page or composing a contact message.
 
-NEXT WEBSITE RELEASE (e.g., 3.18)
-- Increase the version in site-version.json (e.g., "3.18").
-- Change <meta name="site-version" content="3.17"> to 3.18 in every real HTML page.
-- Change ?v=3.17 to ?v=3.18 in CSS, image and site-update.js references.
+NEXT WEBSITE RELEASE (e.g., 3.19)
+- Increase the version in site-version.json (e.g., "3.19").
+- Change <meta name="site-version" content="3.18"> to 3.19 in every real HTML page.
+- Change ?v=3.18 to ?v=3.19 in CSS, image and site-update.js references.
 - If you change site-update.js, also update its ?v= reference accordingly.
 - Keep the canonical URLs and book-page filenames unchanged for search engines.
 - Test locally, commit and push when ready.
@@ -84,7 +88,7 @@ Copy/merge these files into your local Git Homepage directory, leaving .git
 untouched, then:
   git status
   git add .
-  git commit -m "Publish C.P. Helweg identity-only site V3.17"
+  git commit -m "Publish C.P. Helweg identity-only site V3.18"
   git push
 
 Your existing short-read Amazon links and all novel links are preserved.
